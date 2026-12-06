@@ -28,7 +28,7 @@ def get_input():
 
 POSSIBLE_KEYS = 'roygbv'
 
-def find_pattern(line):
+def find_pattern_1(line):
     for i in range(len(line)):
         copy = line
         potential_pattern = line[0:i+1]
@@ -41,7 +41,7 @@ def find_pattern(line):
 def deep_search(line):
     location = line.find("?")
     if location == -1:
-        return find_pattern(line)
+        return find_pattern_1(line)
     
     results = []
     for key in POSSIBLE_KEYS:
@@ -74,11 +74,11 @@ def check_pattern_length(text, length):
             return False
     return True
 
-def find_pattern(text):
+def find_pattern_2(text):
     for i in tqdm(range(1, len(text))):
         if check_pattern_length(text, i):
             return i
 
 def task2():
     actual_string = "".join([x.strip() for x in get_input()])
-    return find_pattern(actual_string)
+    return find_pattern_2(actual_string)

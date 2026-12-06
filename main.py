@@ -11,7 +11,7 @@ def run(name, task=-1):
         print(f'Task 2: {solution.task2()}')
 
 if __name__ == '__main__':
-    to_run = [x for x in os.listdir('solutions') if x.startswith('day')]
+    to_run = sorted([x for x in os.listdir('solutions') if x.startswith('day')])
     task = -1
     if len(sys.argv) > 1:
         to_run = [f'day{sys.argv[1]}']
